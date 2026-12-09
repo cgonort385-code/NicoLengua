@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia U.A. | Misión Especial de Nico (Plus Ultra)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bangers (Cómic U.A.), Lexend (Alta legibilidad DUA/TEA) y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        comic: ['"Bangers"', 'cursive', 'sans-serif'],
+                        dua: ['"Lexend"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base accesible y predecible (TEACCH / DUA) */
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: #0f172a;
+            line-height: 1.65;
+            letter-spacing: 0.015em;
+            transition: background-color 0.25s ease;
+        }
+
+        /* Modo Calma Visual / Lectura Fácil TEA: elimina texturas y animaciones para máxima concentración */
+        body.calm-mode {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            letter-spacing: 0.03em;
+            word-spacing: 0.08em;
+            line-height: 1.85;
+        }
+
+        body.calm-mode .comic-border,
+        body.calm-mode .comic-border-sm {
+            box-shadow: none !important;
+        }
+
+        body.calm-mode * {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        .comic-border {
+            border: 3px solid #0f172a;
+            box-shadow: 5px 5px 0px #0f172a;
+        }
+
+        .comic-border-sm {
+            border: 2.5px solid #0f172a;
+            box-shadow: 3px 3px 0px #0f172a;
+        }
+
+        .comic-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px #0f172a;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .comic-btn:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px #0f172a;
+        }
+
+        .comic-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #0f172a;
+        }
+
+        .comic-title {
+            letter-spacing: 0.05em;
+            text-shadow: 2px 2px 0px #0f172a;
+        }
+
+        .diploma-bg {
+            background-color: #fffbeb;
+            background-image: radial-gradient(#f59e0b 0.8px, transparent 0.8px);
+            background-size: 18px 18px;
+        }
+
+        @keyframes gentlePop {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-pop {
+            animation: gentlePop 0.25s ease-out forwards;
+        }
+
+        /* Estilos de impresión para Diploma e Informe */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            body.printing-report #report-modal,
+            body.printing-report #report-modal * {
+                visibility: visible;
+            }
+            body.printing-report #report-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                padding: 0 !important;
+            }
+            body.printing-diploma #diploma-printable,
+            body.printing-diploma #diploma-printable * {
+                visibility: visible;
+            }
+            body.printing-diploma #diploma-printable {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #fffbeb !important;
+                padding: 16px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .comic-border, .comic-border-sm {
+                box-shadow: none !important;
+                border: 2px solid #000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-300">
+
+    <!-- BARRA SUPERIOR FIJA DE ANTICIPACIÓN Y APOYOS DUA/TEA -->
+    <header class="bg-slate-900 text-white border-b-4 border-amber-400 sticky top-0 z-40 shadow-md">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Identidad Personalizada para Nico -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+                <div class="w-11 h-11 bg-emerald-500 rounded-xl border-2 border-white flex items-center justify-center shrink-0">
+                    <!-- Emblema U.A. -->
+                    <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none">
+                        <path d="M12 14V38C12 47 20 55 30 55H34C44 55 52 47 52 38V14" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M22 46L32 16L42 46" stroke="#fef08a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M25 36H39" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-comic text-2xl sm:text-3xl text-amber-400 tracking-wider leading-none">ACADEMIA U.A. · NICO</span>
+                        <span class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-md">6º EP · Plan Adaptado</span>
+                    </div>
+                    <p class="text-xs text-slate-300 font-medium">Entrenamiento paso a paso · ¡Tú puedes, Nico!</p>
+                </div>
+            </div>
+
+            <!-- Botones de Apoyo DUA / TEA -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <!-- Modo Calma Visual / Lectura Fácil -->
+                <button id="btn-calm-mode" onclick="app.toggleCalmMode()" aria-label="Activar o desactivar modo Calma Visual"
+                    class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-amber-400/70 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+                    <span>🌿</span>
+                    <span id="calm-label">Calma Visual: OFF</span>
+                </button>
+
+                <!-- Botón Narrador de Voz -->
+                <button id="btn-voice-toggle" onclick="app.toggleAutoVoice()" aria-label="Activar o desactivar lectura en voz alta"
+                    class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border-2 border-emerald-400/70 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+                    <span>🔊</span>
+                    <span id="voice-label">Voz: ON</span>
+                </button>
+
+                <!-- Botón Informe de Seguimiento -->
+                <button onclick="app.openReport()"
+                    class="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
+                    <span>📋</span>
+                    <span>Informe de Nico</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-container" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+        <!-- Renderizado dinámico -->
+    </main>
+
+    <!-- PIE DE PÁGINA CON AUTORÍA -->
+    <footer class="bg-slate-900 text-slate-300 border-t-4 border-slate-800 py-4 px-4 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div>
+                <p class="text-sm font-bold text-white">
+                    Creada por <span class="text-amber-400">Carlos H. González Ortega (profesaurio)</span>
+                </p>
+                <p class="text-xs text-slate-400">
+                    Academia U.A. · Misión Especial de Nico · Adaptación DUA y TEACCH · CEIP Andalucía
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 text-xs">
+                <span class="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg text-emerald-400 font-semibold">Orden 30 de mayo de 2023</span>
+                <span class="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg text-amber-300 font-semibold">CE 9.1 · CE 9.2</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE INFORME DE SEGUIMIENTO CURRICULAR (ADAPTACIÓN DUA - NICO) -->
+    <div id="report-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl comic-border p-5 sm:p-8 my-4 animate-pop">
+            <!-- Cabecera del Informe -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b-4 border-slate-900 pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md border border-emerald-400">
+                        Andalucía · Orden de 30 de mayo de 2023 · Adaptación Curricular DUA
+                    </span>
+                    <h2 class="font-comic text-3xl sm:text-4xl text-slate-900 mt-1.5">INFORME DE SEGUIMIENTO DE NICO</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 font-semibold">Área de Lengua Castellana y Literatura · 6º Educación Primaria (Nivel Adaptado)</p>
+                </div>
+                <button onclick="app.closeReport()" class="no-print bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold px-4 py-2 rounded-xl comic-border-sm text-sm">
+                    ✕ Cerrar
+                </button>
+            </div>
+
+            <!-- Ficha del Alumno y Hábito de Trabajo -->
+            <div id="report-student-summary" class="mt-5 bg-slate-50 rounded-2xl p-4 border-2 border-slate-900">
+                <!-- Rellenado por JS -->
+            </div>
+
+            <!-- Valoración por Criterios de Evaluación (CE 9.1 y CE 9.2) -->
+            <div class="mt-6">
+                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-3">
+                    1. Valoración de Criterios de Evaluación Adaptados (Competencia Específica 9)
+                </h3>
+                <div id="report-criteria-box" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rellenado por JS -->
+                </div>
+            </div>
+
+            <!-- Tabla de Misiones y Saberes Básicos -->
+            <div class="mt-6">
+                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-3">
+                    2. Resultados por Misiones y Saberes Básicos
+                </h3>
+                <div class="overflow-x-auto rounded-2xl border-2 border-slate-900">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-3 font-bold">Misión y Saber Básico</th>
+                                <th class="p-3 font-bold">Criterio Asociado</th>
+                                <th class="p-3 font-bold text-center">Aciertos</th>
+                                <th class="p-3 font-bold text-center">Valoración</th>
+                                <th class="p-3 font-bold text-center">Mínimos Adaptados</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body" class="divide-y-2 divide-slate-200">
+                            <!-- Rellenado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Dictamen Final y Evolución del Hábito de Trabajo -->
+            <div id="report-final-verdict" class="mt-6 rounded-2xl p-5 border-2 border-slate-900">
+                <!-- Rellenado por JS -->
+            </div>
+
+            <!-- Botones de Exportación -->
+            <div class="mt-6 pt-4 border-t-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-600 font-semibold">
+                    Creada por <strong>Carlos H. González Ortega (profesaurio)</strong> · Seguimiento individualizado TEA / DUA.
+                </p>
+                <div class="no-print flex flex-wrap gap-3">
+                    <button onclick="app.downloadReportTxt()" class="comic-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm">
+                        📥 Descargar Informe (.txt)
+                    </button>
+                    <button onclick="app.printSection('printing-report')" class="comic-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm">
+                        🖨️ Imprimir / Guardar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CÓDIGO DE COLORES GRAMATICAL CONSISTENTE (APOYO VISUAL TEACCH / TEA):
+         * - Sustantivo (Nombre): AZUL (#2563eb / bg-blue-600)
+         * - Adjetivo: VERDE (#059669 / bg-emerald-600)
+         * - Verbo: ROJO (#dc2626 / bg-red-600)
+         * - Determinantes y Pronombres: MORADO (#7c3aed / bg-purple-600)
+         */
+
+        const ADAPTED_CRITERIA = {
+            "CE.9.1": {
+                code: "CE.9.1 (Adaptado)",
+                ce: "Competencia Específica 9",
+                desc: "Reconocer y clasificar las categorías gramaticales básicas (sustantivos, adjetivos, verbos, determinantes y pronombres) y sus rasgos elementales (género, número, grados del adjetivo y tiempos verbales: pasado, presente y futuro) mediante apoyos visuales."
+            },
+            "CE.9.2": {
+                code: "CE.9.2 (Adaptado)",
+                ce: "Competencia Específica 9",
+                desc: "Aplicar de forma guiada la concordancia entre determinantes, nombres, adjetivos y verbos para comprender y construir oraciones sencillas con corrección."
+            }
+        };
+
+        /**
+         * 5 MISIONES CURRICULARES ADAPTADAS PARA NICO (6 RETOS POR MISIÓN = 30 RETOS)
+         * Lenguaje literal, directo, claro y con apoyos visuales.
+         */
+        const NICO_MISSIONS = [
+            {
+                id: "nombre_tipos",
+                number: 1,
+                title: "Misión 1: El Nombre y sus Tipos",
+                categoryLabel: "SUSTANTIVOS · COLOR AZUL",
+                colorName: "blue",
+                headerBg: "bg-blue-600",
+                lightBg: "bg-blue-50",
+                borderCol: "border-blue-600",
+                textCol: "text-blue-800",
+                heroInstructor: "All Might · Fuerza Nominal",
+                saberCode: "LCL.2.D.2 / LCL.3.D.2",
+                saberDesc: "El nombre (sustantivo): palabras que nombran personas, animales, cosas o lugares. Tipos: común / propio, individual / colectivo, concreto / abstracto.",
+                criteriaList: ["CE.9.1", "CE.9.2"],
+                criterioLabel: "CE.9.1 y CE.9.2",
+                heroSvg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <rect x="6" y="6" width="88" height="88" rx="20" fill="#2563eb" stroke="#0f172a" stroke-width="5"/>
+                    <path d="M25 65 L35 30 L50 48 L65 30 L75 65 Z" fill="#fef08a" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+                    <rect x="25" y="70" width="50" height="10" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                </svg>`,
+                questions: [
+                    {
+                        q: "¿Qué es un NOMBRE (o sustantivo)?",
+                        options: [
+                            "Una palabra que nombra personas, animales, cosas o lugares.",
+                            "Una palabra que indica una acción (como correr o saltar).",
+                            "Una palabra que dice cómo es algo (como grande o rápido)."
+                        ],
+                        answer: 0,
+                        hint: "Por ejemplo: niño, perro, mesa, Sevilla o Deku son nombres.",
+                        feedback: "¡Muy bien, Nico! El nombre (sustantivo) sirve para nombrar personas, animales, cosas o lugares."
+                    },
+                    {
+                        q: "Observa estas dos palabras: «ciudad» y «Sevilla». ¿Qué tipo de nombre es «Sevilla»?",
+                        options: [
+                            "Nombre PROPIO (se escribe con mayúscula y nombra un lugar concreto).",
+                            "Nombre COMÚN (nombra cualquier ciudad sin distinguirla).",
+                            "Un verbo en tiempo pasado."
+                        ],
+                        answer: 0,
+                        hint: "Fíjate en que «Sevilla» empieza por letra mayúscula porque es el nombre particular de una ciudad.",
+                        feedback: "¡Exacto! «Sevilla» es un nombre PROPIO y siempre empieza con mayúscula. «Ciudad» es un nombre común."
+                    },
+                    {
+                        q: "Un nombre COLECTIVO nombra en singular a un grupo de seres. ¿Cuál de estos nombres es COLECTIVO?",
+                        options: [
+                            "Rebaño (nombra a un grupo de ovejas).",
+                            "Oveja (nombra a un solo animal).",
+                            "Lápiz (nombra a un solo objeto)."
+                        ],
+                        answer: 0,
+                        hint: "Busca la palabra que, estando en singular, significa «muchos juntos».",
+                        feedback: "¡Genial! «Rebaño» es un nombre colectivo porque en singular nombra a un conjunto de ovejas."
+                    },
+                    {
+                        q: "¿Cuál de estas palabras es un nombre INDIVIDUAL?",
+                        options: [
+                            "Árbol (nombra un solo elemento).",
+                            "Bosque (nombra muchos árboles juntos).",
+                            "Equipo (nombra muchos jugadores juntos)."
+                        ],
+                        answer: 0,
+                        hint: "Un nombre individual nombra solo una unidad, no un grupo.",
+                        feedback: "¡Correcto! «Árbol» es un nombre individual porque nombra un solo árbol."
+                    },
+                    {
+                        q: "Los nombres CONCRETOS nombran cosas que podemos ver, oír o tocar. ¿Cuál es un nombre CONCRETO?",
+                        options: [
+                            "Mochila",
+                            "Alegría",
+                            "Amistad"
+                        ],
+                        answer: 0,
+                        hint: "¿Cuál de estas tres cosas puedes ver y tocar con tus manos?",
+                        feedback: "¡Muy bien! «Mochila» es un nombre concreto porque se puede ver y tocar. «Alegría» y «amistad» son sentimientos (nombres abstractos)."
+                    },
+                    {
+                        q: "Los nombres ABSTRACTOS nombran ideas o sentimientos que no se pueden tocar. ¿Cuál es un nombre ABSTRACTO?",
+                        options: [
+                            "Valentía",
+                            "Cuaderno",
+                            "Pelota"
+                        ],
+                        answer: 0,
+                        hint: "Piensa cuál de estas palabras nombra una cualidad o sentimiento interior.",
+                        feedback: "¡Perfecto, Nico! «Valentía» es un nombre abstracto porque nombra una cualidad que no se puede tocar."
+                    }
+                ]
+            },
+            {
+                id: "adjetivo_tipos",
+                number: 2,
+                title: "Misión 2: El Adjetivo y sus Tipos",
+                categoryLabel: "ADJETIVOS · COLOR VERDE",
+                colorName: "emerald",
+                headerBg: "bg-emerald-600",
+                lightBg: "bg-emerald-50",
+                borderCol: "border-emerald-600",
+                textCol: "text-emerald-800",
+                heroInstructor: "Izuku Midoriya (Deku) · Cualidades",
+                saberCode: "LCL.2.D.2 / LCL.3.D.2",
+                saberDesc: "El adjetivo calificativo: expresa cualidades o estados del nombre. Concordancia de género y número. Grados del adjetivo: positivo, comparativo y superlativo.",
+                criteriaList: ["CE.9.1", "CE.9.2"],
+                criterioLabel: "CE.9.1 y CE.9.2",
+                heroSvg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <rect x="6" y="6" width="88" height="88" rx="20" fill="#059669" stroke="#0f172a" stroke-width="5"/>
+                    <path d="M22 72 L40 28 L50 45 L60 28 L78 72" fill="none" stroke="#fef08a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`,
+                questions: [
+                    {
+                        q: "¿Para qué sirve un ADJETIVO?",
+                        options: [
+                            "Para decir cómo es o cómo está un nombre (ejemplo: héroe valiente).",
+                            "Para nombrar objetos (ejemplo: mesa).",
+                            "Para indicar el tiempo en que ocurre algo."
+                        ],
+                        answer: 0,
+                        hint: "Si preguntas «¿Cómo es el héroe?», la respuesta («valiente», «rápido», «amable») es el adjetivo.",
+                        feedback: "¡Exacto! El adjetivo acompaña al nombre y nos dice sus cualidades o cómo está."
+                    },
+                    {
+                        q: "En la oración: «Deku lleva unas zapatillas rojas», ¿cuál es el ADJETIVO?",
+                        options: [
+                            "rojas (dice de qué color son las zapatillas)",
+                            "zapatillas (es el nombre de un objeto)",
+                            "lleva (es el verbo)"
+                        ],
+                        answer: 0,
+                        hint: "Pregunta: «¿Cómo son las zapatillas?»",
+                        feedback: "¡Muy bien! «Rojas» es el adjetivo porque describe cómo son las zapatillas y concuerda en femenino plural."
+                    },
+                    {
+                        q: "El adjetivo debe tener el mismo género y número que el nombre. Elige la opción correcta: «Unos escudos ________».",
+                        options: [
+                            "resistentes (masculino plural, igual que «escudos»)",
+                            "resistente (está en singular)",
+                            "resistenta (no existe esa forma)"
+                        ],
+                        answer: 0,
+                        hint: "«Unos escudos» está en plural (son varios). El adjetivo también debe acabar en -s.",
+                        feedback: "¡Genial! «Unos escudos resistentes» concuerda en plural."
+                    },
+                    {
+                        q: "Grados del adjetivo: cuando decimos una cualidad normal sin comparar (ejemplo: «Todoroki es alto»), está en grado...",
+                        options: [
+                            "Positivo (expresa la cualidad tal cual es).",
+                            "Comparativo (compara dos personas).",
+                            "Superlativo (expresa el grado máximo)."
+                        ],
+                        answer: 0,
+                        hint: "No usa «más... que» ni «muy». Solo dice «alto».",
+                        feedback: "¡Correcto! Cuando el adjetivo expresa la cualidad de forma normal («alto»), está en grado POSITIVO."
+                    },
+                    {
+                        q: "Observa la frase: «Iida es más rápido que Bakugo». ¿En qué grado está el adjetivo «rápido»?",
+                        options: [
+                            "Grado COMPARATIVO (compara la velocidad de dos personas).",
+                            "Grado POSITIVO (no compara).",
+                            "Grado SUPERLATIVO (no usa «más... que»)."
+                        ],
+                        answer: 0,
+                        hint: "Fíjate en las palabras «más... que...» que sirven para comparar.",
+                        feedback: "¡Muy bien, Nico! «Más rápido que» está en grado COMPARATIVO porque compara a Iida con Bakugo."
+                    },
+                    {
+                        q: "Cuando expresamos una cualidad en su grado máximo (ejemplo: «All Might es fuertísimo» o «muy fuerte»), el adjetivo está en grado...",
+                        options: [
+                            "Superlativo (grado máximo).",
+                            "Positivo.",
+                            "Comparativo."
+                        ],
+                        answer: 0,
+                        hint: "Termina en -ísimo o lleva la palabra «muy» delante.",
+                        feedback: "¡Excelente! «Fuertísimo» y «muy fuerte» expresan la cualidad al máximo: están en grado SUPERLATIVO."
+                    }
+                ]
+            },
+            {
+                id: "verbo_conjugacion",
+                number: 3,
+                title: "Misión 3: El Verbo y las Conjugaciones",
+                categoryLabel: "VERBOS · COLOR ROJO",
+                colorName: "red",
+                headerBg: "bg-red-600",
+                lightBg: "bg-red-50",
+                borderCol: "border-red-600",
+                textCol: "text-red-800",
+                heroInstructor: "Katsuki Bakugo · Acción Pura",
+                saberCode: "LCL.2.D.2 / LCL.3.D.2",
+                saberDesc: "El verbo: palabras que expresan acciones. El infinitivo (nombre del verbo) y las tres conjugaciones: 1ª (-ar), 2ª (-er) y 3ª (-ir).",
+                criteriaList: ["CE.9.1"],
+                criterioLabel: "CE.9.1",
+                heroSvg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <rect x="6" y="6" width="88" height="88" rx="20" fill="#dc2626" stroke="#0f172a" stroke-width="5"/>
+                    <polygon points="50,15 62,40 88,40 67,56 75,82 50,66 25,82 33,56 12,40 38,40" fill="#fef08a" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+                </svg>`,
+                questions: [
+                    {
+                        q: "¿Qué expresan los VERBOS?",
+                        options: [
+                            "Acciones que hacen las personas, animales o cosas (como saltar, comer, vivir).",
+                            "Nombres de objetos (como silla o lápiz).",
+                            "Cualidades (como bonito o azul)."
+                        ],
+                        answer: 0,
+                        hint: "Los verbos son palabras de acción: ¿qué hace el héroe? Salta, corre, ayuda.",
+                        feedback: "¡Correcto! Los verbos expresan acciones."
+                    },
+                    {
+                        q: "El INFINITIVO es el nombre del verbo y termina en -ar, -er o -ir. ¿Cuál es el infinitivo de «saltamos»?",
+                        options: [
+                            "Saltar (termina en -ar)",
+                            "Salto",
+                            "Saltando"
+                        ],
+                        answer: 0,
+                        hint: "Busca la forma que termina en -ar, -er o -ir.",
+                        feedback: "¡Muy bien! El infinitivo de «saltamos» es «saltar»."
+                    },
+                    {
+                        q: "Los verbos cuyo infinitivo termina en -AR pertenecen a la 1ª CONJUGACIÓN. ¿Cuál es de la 1ª conjugación?",
+                        options: [
+                            "Entrenar (acaba en -ar)",
+                            "Correr (acaba en -er)",
+                            "Subir (acaba en -ir)"
+                        ],
+                        answer: 0,
+                        hint: "Fíjate en las dos últimas letras: busca el verbo terminado en -ar.",
+                        feedback: "¡Exacto! «Entrenar» termina en -ar, así que pertenece a la 1ª conjugación."
+                    },
+                    {
+                        q: "Los verbos cuyo infinitivo termina en -ER pertenecen a la 2ª CONJUGACIÓN. ¿Cuál es de la 2ª conjugación?",
+                        options: [
+                            "Proteger (acaba en -er)",
+                            "Ayudar (acaba en -ar)",
+                            "Escribir (acaba en -ir)"
+                        ],
+                        answer: 0,
+                        hint: "Busca el verbo cuyo infinitivo termina en -er.",
+                        feedback: "¡Genial! «Proteger» termina en -er, por lo que pertenece a la 2ª conjugación."
+                    },
+                    {
+                        q: "Los verbos cuyo infinitivo termina en -IR pertenecen a la 3ª CONJUGACIÓN. ¿Cuál es de la 3ª conjugación?",
+                        options: [
+                            "Vivir (acaba en -ir)",
+                            "Cantar (acaba en -ar)",
+                            "Beber (acaba en -er)"
+                        ],
+                        answer: 0,
+                        hint: "Busca el verbo que termina en -ir.",
+                        feedback: "¡Muy bien! «Vivir» termina en -ir, así que es de la 3ª conjugación."
+                    },
+                    {
+                        q: "En la oración «Nico lee un cómic de héroes», el verbo es «lee» (de «leer»). ¿De qué conjugación es?",
+                        options: [
+                            "2ª conjugación (porque «leer» termina en -er)",
+                            "1ª conjugación (termina en -ar)",
+                            "3ª conjugación (termina en -ir)"
+                        ],
+                        answer: 0,
+                        hint: "Mira el infinitivo: «le-er». Termina en -er.",
+                        feedback: "¡Perfecto, Nico! «Leer» acaba en -er, por eso es de la 2ª conjugación."
+                    }
+                ]
+            },
+            {
+                id: "verbo_tiempos",
+                number: 4,
+                title: "Misión 4: Pasado, Presente y Futuro",
+                categoryLabel: "TIEMPOS DEL VERBO · COLOR ROJO",
+                colorName: "red",
+                headerBg: "bg-rose-600",
+                lightBg: "bg-rose-50",
+                borderCol: "border-rose-600",
+                textCol: "text-rose-800",
+                heroInstructor: "Tenya Iida · Línea del Tiempo",
+                saberCode: "LCL.2.D.2 / LCL.3.D.2",
+                saberDesc: "Los tiempos verbales básicos: Pasado (la acción ya ocurrió antes), Presente (la acción ocurre ahora) y Futuro (la acción ocurrirá después).",
+                criteriaList: ["CE.9.1", "CE.9.2"],
+                criterioLabel: "CE.9.1 y CE.9.2",
+                heroSvg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <rect x="6" y="6" width="88" height="88" rx="20" fill="#e11d48" stroke="#0f172a" stroke-width="5"/>
+                    <circle cx="50" cy="50" r="30" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+                    <path d="M50 30 V50 L64 58" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`,
+                questions: [
+                    {
+                        q: "Cuando una acción ocurre AHORA MISMO (hoy), el verbo está en tiempo...",
+                        options: [
+                            "PRESENTE (ejemplo: Yo estudio ahora).",
+                            "PASADO (ejemplo: Yo estudié ayer).",
+                            "FUTURO (ejemplo: Yo estudiaré mañana)."
+                        ],
+                        answer: 0,
+                        hint: "Piensa en la palabra «hoy» o «ahora».",
+                        feedback: "¡Muy bien! Lo que ocurre ahora mismo está en tiempo PRESENTE."
+                    },
+                    {
+                        q: "Cuando una acción ya ocurrió ANTES (ayer), el verbo está en tiempo...",
+                        options: [
+                            "PASADO (ejemplo: Ayer entrenamos en el patio).",
+                            "PRESENTE (ejemplo: Hoy entrenamos).",
+                            "FUTURO (ejemplo: Mañana entrenaremos)."
+                        ],
+                        answer: 0,
+                        hint: "Piensa en algo que ya pasó ayer.",
+                        feedback: "¡Exacto! Las acciones que ya ocurrieron antes están en tiempo PASADO."
+                    },
+                    {
+                        q: "Cuando una acción todavía no ha pasado y ocurrirá DESPUÉS (mañana), el verbo está en tiempo...",
+                        options: [
+                            "FUTURO (ejemplo: Mañana ganaré la medalla).",
+                            "PASADO (ejemplo: Ayer gané).",
+                            "PRESENTE (ejemplo: Hoy gano)."
+                        ],
+                        answer: 0,
+                        hint: "Piensa en la palabra «mañana» o «después».",
+                        feedback: "¡Genial! Lo que ocurrirá mañana o más adelante está en tiempo FUTURO."
+                    },
+                    {
+                        q: "Lee la oración: «Ayer Uraraka flotó por el aula». ¿En qué tiempo está el verbo «flotó»?",
+                        options: [
+                            "PASADO (porque ocurrió ayer)",
+                            "PRESENTE (ocurre ahora)",
+                            "FUTURO (ocurrirá mañana)"
+                        ],
+                        answer: 0,
+                        hint: "La pista está en la palabra «Ayer».",
+                        feedback: "¡Correcto! «Flotó» indica que la acción ya terminó ayer, así que está en PASADO."
+                    },
+                    {
+                        q: "Completa la oración en tiempo FUTURO: «Mañana nosotros ________ un libro nuevo».",
+                        options: [
+                            "leeremos (acción futura, mañana)",
+                            "leímos (acción pasada, ayer)",
+                            "leemos (acción presente, hoy)"
+                        ],
+                        answer: 0,
+                        hint: "Prueba a decir la frase empezando por «Mañana nosotros...»",
+                        feedback: "¡Muy bien, Nico! «Mañana nosotros leeremos» está en tiempo FUTURO."
+                    },
+                    {
+                        q: "Completa la oración en tiempo PRESENTE: «Ahora mismo Nico ________ sus ejercicios».",
+                        options: [
+                            "completa (acción que ocurre ahora)",
+                            "completó (ocurrió ayer)",
+                            "completará (ocurrirá mañana)"
+                        ],
+                        answer: 0,
+                        hint: "Fíjate en «Ahora mismo».",
+                        feedback: "¡Excelente! «Ahora mismo Nico completa» está en tiempo PRESENTE."
+                    }
+                ]
+            },
+            {
+                id: "determinantes_pronombres",
+                number: 5,
+                title: "Misión 5: Determinantes y Pronombres",
+                categoryLabel: "DETERMINANTES Y PRONOMBRES · COLOR MORADO",
+                colorName: "purple",
+                headerBg: "bg-purple-600",
+                lightBg: "bg-purple-50",
+                borderCol: "border-purple-600",
+                textCol: "text-purple-800",
+                heroInstructor: "Ochaco Uraraka · Precisión Gramatical",
+                saberCode: "LCL.3.D.2",
+                saberDesc: "Los determinantes acompañan al nombre (artículos, demostrativos, posesivos, numerales e indefinidos). Los pronombres personales sustituyen al nombre (yo, tú, él/ella, nosotros/as, vosotros/as, ellos/as).",
+                criteriaList: ["CE.9.1", "CE.9.2"],
+                criterioLabel: "CE.9.1 y CE.9.2",
+                heroSvg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <rect x="6" y="6" width="88" height="88" rx="20" fill="#7c3aed" stroke="#0f172a" stroke-width="5"/>
+                    <circle cx="50" cy="50" r="24" fill="none" stroke="#fef08a" stroke-width="6"/>
+                    <circle cx="50" cy="50" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                </svg>`,
+                questions: [
+                    {
+                        q: "Los DETERMINANTES van DELANTE del nombre para concretarlo. ¿Cuál es un determinante ARTÍCULO en «El escudo brilla»?",
+                        options: [
+                            "El (acompaña al nombre «escudo»)",
+                            "escudo (es el nombre)",
+                            "brilla (es el verbo)"
+                        ],
+                        answer: 0,
+                        hint: "Los artículos son: el, la, los, las, un, una, unos, unas.",
+                        feedback: "¡Muy bien! «El» es un determinante artículo que va delante del nombre «escudo»."
+                    },
+                    {
+                        q: "Los determinantes DEMOSTRATIVOS indican distancia (este, ese, aquel). En «Esa capa es roja», ¿qué palabra es un demostrativo?",
+                        options: [
+                            "Esa (indica distancia media y acompaña a «capa»)",
+                            "capa (es el nombre)",
+                            "roja (es el adjetivo)"
+                        ],
+                        answer: 0,
+                        hint: "Busca la palabra que señala si la capa está cerca o lejos: este, ese o aquel.",
+                        feedback: "¡Exacto! «Esa» es un determinante demostrativo."
+                    },
+                    {
+                        q: "Los determinantes POSESIVOS indican de quién es algo (mi, tu, su, nuestro). En «Mi cuaderno está ordenado», el posesivo es...",
+                        options: [
+                            "Mi (indica que el cuaderno es mío)",
+                            "cuaderno (es el nombre)",
+                            "ordenado (es el adjetivo)"
+                        ],
+                        answer: 0,
+                        hint: "Pregunta: «¿De quién es el cuaderno?»",
+                        feedback: "¡Genial! «Mi» es un determinante posesivo."
+                    },
+                    {
+                        q: "¿Cuál de estas frases contiene un determinante NUMERAL (indica cantidad exacta)?",
+                        options: [
+                            "Tengo tres lápices nuevos.",
+                            "Tengo muchos lápices nuevos.",
+                            "Tengo unos lápices nuevos."
+                        ],
+                        answer: 0,
+                        hint: "Busca un número exacto (uno, dos, tres, cuatro...).",
+                        feedback: "¡Correcto! «Tres» es un determinante numeral porque indica una cantidad exacta. «Muchos» es un indefinido."
+                    },
+                    {
+                        q: "Los PRONOMBRES PERSONALES sustituyen al nombre de una persona (yo, tú, él, ella, nosotros...). ¿Qué pronombre sustituye a «Nico» en «Nico lee muy bien»?",
+                        options: [
+                            "Él (Él lee muy bien)",
+                            "Nosotros (Nosotros lee muy bien)",
+                            "Ellas (Ellas lee muy bien)"
+                        ],
+                        answer: 0,
+                        hint: "«Nico» es un chico (masculino singular: él).",
+                        feedback: "¡Muy bien, Nico! El pronombre personal «Él» sustituye al nombre «Nico»."
+                    },
+                    {
+                        q: "En la oración «Nosotros entrenamos juntos en la clase», la palabra «Nosotros» es...",
+                        options: [
+                            "Un PRONOMBRE PERSONAL (1ª persona del plural)",
+                            "Un determinante artículo",
+                            "Un adjetivo calificativo"
+                        ],
+                        answer: 0,
+                        hint: "Sustituye a nuestros nombres (tú y yo) y va delante del verbo «entrenamos».",
+                        feedback: "¡Perfecto! «Nosotros» es un pronombre personal."
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * PALABRAS PARA EL LABORATORIO DE CALENTAMIENTO RÁPIDO (CLASIFICADOR VISUAL)
+         */
+        const WARMUP_WORDS = [
+            { word: "Mochila", type: "sustantivo", clue: "Nombra un objeto que llevas al colegio." },
+            { word: "Valiente", type: "adjetivo", clue: "Dice cómo es un héroe." },
+            { word: "Saltar", type: "verbo", clue: "Es una acción (1ª conjugación: -ar)." },
+            { word: "Sevilla", type: "sustantivo", clue: "Nombre propio de una ciudad." },
+            { word: "Rápido", type: "adjetivo", clue: "Dice cómo corre Iida." },
+            { word: "Comer", type: "verbo", clue: "Es una acción (2ª conjugación: -er)." },
+            { word: "Bosque", type: "sustantivo", clue: "Nombre colectivo de muchos árboles." },
+            { word: "Verde", type: "adjetivo", clue: "Indica el color del traje de Deku." },
+            { word: "Escribir", type: "verbo", clue: "Es una acción (3ª conjugación: -ir)." }
+        ];
+
+        /**
+         * CONTROLADOR PRINCIPAL DE LA APLICACIÓN DE NICO
+         */
+        class NicoAcademyApp {
+            constructor() {
+                this.state = {
+                    studentName: "Nico",
+                    studentGroup: "6º Educación Primaria (Plan Adaptado)",
+                    calmMode: false,
+                    autoVoice: true,
+                    currentView: "dashboard", // dashboard | quiz | module_summary | warmup
+                    activeModuleIndex: null,
+                    currentQuestionIndex: 0,
+                    shuffledOptions: [],
+                    selectedOption: null,
+                    showHint: false,
+                    // Hábito de trabajo (Rutina de Héroe)
+                    routine: {
+                        step1_desk: false,
+                        step2_read: false,
+                        step3_mission: false,
+                        step4_review: false
+                    },
+                    habitMedals: 0,
+                    // Estado del Laboratorio de Calentamiento
+                    warmupIndex: 0,
+                    warmupScore: 0,
+                    warmupFeedback: null,
+                    // Resultados por misión
+                    results: {}
+                };
+
+                NICO_MISSIONS.forEach(m => {
+                    this.state.results[m.id] = {
+                        answered: 0,
+                        correct: 0,
+                        completed: false,
+                        answersLog: {}
+                    };
+                });
+
+                this.loadFromStorage();
+                this.render();
+            }
+
+            saveToStorage() {
+                try {
+                    localStorage.setItem("academia_ua_nico_v1", JSON.stringify({
+                        calmMode: this.state.calmMode,
+                        autoVoice: this.state.autoVoice,
+                        routine: this.state.routine,
+                        habitMedals: this.state.habitMedals,
+                        results: this.state.results
+                    }));
+                } catch (e) {
+                    console.warn("No se pudo guardar en localStorage.");
+                }
+            }
+
+            loadFromStorage() {
+                try {
+                    const saved = localStorage.getItem("academia_ua_nico_v1");
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        this.state.calmMode = !!parsed.calmMode;
+                        this.state.autoVoice = parsed.autoVoice !== undefined ? parsed.autoVoice : true;
+                        if (parsed.routine) this.state.routine = { ...this.state.routine, ...parsed.routine };
+                        this.state.habitMedals = parsed.habitMedals || 0;
+                        if (parsed.results) {
+                            NICO_MISSIONS.forEach(m => {
+                                if (parsed.results[m.id]) {
+                                    this.state.results[m.id] = parsed.results[m.id];
+                                }
+                            });
+                        }
+                    }
+                } catch (e) {
+                    console.warn("Error leyendo almacenamiento local.");
+                }
+                this.applyVisualSettings();
+            }
+
+            // Síntesis de voz clara y pausada para Nico
+            speak(text, force = false) {
+                if (!this.state.autoVoice && !force) return;
+                if (!("speechSynthesis" in window)) return;
+                try {
+                    window.speechSynthesis.cancel();
+                    const cleanText = text.replace(/[«»]/g, '"').replace(/[^\w\sáéíóúÁÉÍÓÚñÑüÜ.,;:¿?¡!()-]/g, '');
+                    const utter = new SpeechSynthesisUtterance(cleanText);
+                    utter.lang = "es-ES";
+                    utter.rate = 0.92; // Ritmo pausado y claro
+                    utter.pitch = 1.02;
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {
+                    console.warn("Voz no disponible.");
+                }
+            }
+
+            toggleCalmMode() {
+                this.state.calmMode = !this.state.calmMode;
+                this.applyVisualSettings();
+                this.saveToStorage();
+                this.render();
+            }
+
+            toggleAutoVoice() {
+                this.state.autoVoice = !this.state.autoVoice;
+                this.applyVisualSettings();
+                this.saveToStorage();
+                if (this.state.autoVoice) {
+                    this.speak("Voz activada, Nico.", true);
+                } else if ("speechSynthesis" in window) {
+                    window.speechSynthesis.cancel();
+                }
+            }
+
+            applyVisualSettings() {
+                const calmLabel = document.getElementById("calm-label");
+                if (this.state.calmMode) {
+                    document.body.classList.add("calm-mode");
+                    if (calmLabel) calmLabel.textContent = "Calma Visual: ON ✓";
+                } else {
+                    document.body.classList.remove("calm-mode");
+                    if (calmLabel) calmLabel.textContent = "Calma Visual: OFF";
+                }
+
+                const voiceLabel = document.getElementById("voice-label");
+                if (voiceLabel) {
+                    voiceLabel.textContent = this.state.autoVoice ? "Voz: ON" : "Voz: OFF";
+                }
+            }
+
+            goHome() {
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                this.state.currentView = "dashboard";
+                this.render();
+            }
+
+            // Gestión de la Rutina de Hábito de Trabajo (TEACCH Checklist)
+            toggleRoutineStep(stepKey) {
+                this.state.routine[stepKey] = !this.state.routine[stepKey];
+                const allChecked = Object.values(this.state.routine).every(v => v === true);
+                if (allChecked) {
+                    this.state.habitMedals += 1;
+                    this.speak("¡Genial, Nico! Has completado los cuatro pasos de tu Rutina de Héroe y has ganado una Medalla de Constancia.");
+                }
+                this.saveToStorage();
+                this.render();
+            }
+
+            resetRoutineChecklist() {
+                this.state.routine = {
+                    step1_desk: false,
+                    step2_read: false,
+                    step3_mission: false,
+                    step4_review: false
+                };
+                this.saveToStorage();
+                this.render();
+            }
+
+            // Laboratorio de Calentamiento Rápido
+            openWarmup() {
+                this.state.warmupIndex = 0;
+                this.state.warmupScore = 0;
+                this.state.warmupFeedback = null;
+                this.state.currentView = "warmup";
+                this.speak(`Calentamiento rápido, Nico. Clasifica la palabra: ${WARMUP_WORDS[0].word}.`);
+                this.render();
+            }
+
+            answerWarmup(chosenType) {
+                if (this.state.warmupFeedback !== null) return;
+                const item = WARMUP_WORDS[this.state.warmupIndex];
+                const isRight = chosenType === item.type;
+                if (isRight) this.state.warmupScore++;
+                this.state.warmupFeedback = {
+                    isRight,
+                    msg: isRight
+                        ? `¡Muy bien, Nico! «${item.word}» es un ${item.type.toUpperCase()}. ${item.clue}`
+                        : `¡Fíjate bien! «${item.word}» es un ${item.type.toUpperCase()}. ${item.clue}`
+                };
+                this.speak(this.state.warmupFeedback.msg);
+                this.render();
+            }
+
+            nextWarmup() {
+                if (this.state.warmupIndex + 1 < WARMUP_WORDS.length) {
+                    this.state.warmupIndex++;
+                    this.state.warmupFeedback = null;
+                    this.speak(`Siguiente palabra: ${WARMUP_WORDS[this.state.warmupIndex].word}.`);
+                    this.render();
+                } else {
+                    this.speak(`¡Calentamiento completado, Nico! Has acertado ${this.state.warmupScore} de ${WARMUP_WORDS.length} palabras. Ya estás listo para una misión.`);
+                    this.goHome();
+                }
+            }
+
+            // Iniciar Misión de 6 retos
+            startMission(idx) {
+                this.state.activeModuleIndex = idx;
+                this.state.currentQuestionIndex = 0;
+                this.state.selectedOption = null;
+                this.state.showHint = false;
+                this.prepareQuestion();
+                this.state.currentView = "quiz";
+                this.render();
+            }
+
+            prepareQuestion() {
+                const mod = NICO_MISSIONS[this.state.activeModuleIndex];
+                const qObj = mod.questions[this.state.currentQuestionIndex];
+                const indexed = qObj.options.map((text, i) => ({
+                    text,
+                    isCorrect: i === qObj.answer
+                }));
+                for (let i = indexed.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+                }
+                this.state.shuffledOptions = indexed;
+                this.state.selectedOption = null;
+                this.state.showHint = false;
+
+                setTimeout(() => {
+                    this.speak(`Paso ${this.state.currentQuestionIndex + 1} de ${mod.questions.length}. ${qObj.q}`);
+                }, 180);
+            }
+
+            toggleHint() {
+                this.state.showHint = !this.state.showHint;
+                const mod = NICO_MISSIONS[this.state.activeModuleIndex];
+                const qObj = mod.questions[this.state.currentQuestionIndex];
+                if (this.state.showHint) {
+                    this.speak(`Apoyo de Deku: ${qObj.hint}`);
+                }
+                this.render();
+            }
+
+            selectAnswer(optIdx) {
+                if (this.state.selectedOption !== null) return;
+                this.state.selectedOption = optIdx;
+
+                const chosen = this.state.shuffledOptions[optIdx];
+                const mod = NICO_MISSIONS[this.state.activeModuleIndex];
+                const qObj = mod.questions[this.state.currentQuestionIndex];
+                const modRes = this.state.results[mod.id];
+
+                modRes.answersLog[this.state.currentQuestionIndex] = chosen.isCorrect;
+                const keys = Object.keys(modRes.answersLog);
+                modRes.answered = keys.length;
+                modRes.correct = keys.filter(k => modRes.answersLog[k] === true).length;
+                if (modRes.answered >= mod.questions.length) {
+                    modRes.completed = true;
+                    // Marca automáticamente el paso 3 de la rutina de trabajo al terminar una misión
+                    this.state.routine.step3_mission = true;
+                }
+
+                this.saveToStorage();
+
+                if (chosen.isCorrect) {
+                    this.speak(`¡Muy bien, Nico! ${qObj.feedback}`);
+                } else {
+                    this.speak(`Vamos a revisarlo juntos, Nico. ${qObj.feedback}`);
+                }
+                this.render();
+            }
+
+            nextQuestion() {
+                const mod = NICO_MISSIONS[this.state.activeModuleIndex];
+                if (this.state.currentQuestionIndex + 1 < mod.questions.length) {
+                    this.state.currentQuestionIndex++;
+                    this.prepareQuestion();
+                    this.render();
+                } else {
+                    this.state.currentView = "module_summary";
+                    const modRes = this.state.results[mod.id];
+                    if (modRes.correct >= 3) {
+                        this.speak(`¡Enhorabuena, Nico! Has superado la ${mod.title} con ${modRes.correct} de ${mod.questions.length} aciertos y has ganado tu Diploma de Héroe.`);
+                    } else {
+                        this.speak(`Has terminado los 6 pasos con ${modRes.correct} aciertos. Pulsa repetir para practicar un poco más y ganar tu Diploma.`);
+                    }
+                    this.render();
+                }
+            }
+
+            viewDiploma(idx) {
+                this.state.activeModuleIndex = idx;
+                this.state.currentView = "module_summary";
+                this.render();
+            }
+
+            printSection(modeClass) {
+                document.body.classList.remove("printing-report", "printing-diploma");
+                document.body.classList.add(modeClass);
+                window.print();
+                setTimeout(() => {
+                    document.body.classList.remove(modeClass);
+                }, 400);
+            }
+
+            downloadDiplomaTxt(idx) {
+                const mod = NICO_MISSIONS[idx];
+                const res = this.state.results[mod.id];
+                const grade = this.getAdaptedGrade(res.correct, mod.questions.length);
+                const today = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+
+                const text = [
+                    "================================================================",
+                    "        ACADEMIA U.A. · DIPLOMA DE MISIÓN SUPERADA",
+                    "         CEIP de Andalucía · 6º EP (Plan Adaptado DUA)",
+                    "================================================================",
+                    "",
+                    "Se entrega este Diploma de Héroe a:",
+                    ">>> NICO <<<",
+                    "",
+                    `Por completar con esfuerzo y constancia la:`,
+                    `${mod.title}`,
+                    `Instructor: ${mod.heroInstructor}`,
+                    "",
+                    `Saber Básico (${mod.saberCode}): ${mod.saberDesc}`,
+                    `Criterios Adaptados: ${mod.criterioLabel}`,
+                    `Aciertos: ${res.correct} de ${mod.questions.length} (${grade.label})`,
+                    `Medallas de Hábito de Trabajo acumuladas: ${this.state.habitMedals}`,
+                    "",
+                    `Fecha: ${today}`,
+                    "Creada por Carlos H. González Ortega (profesaurio)",
+                    "================================================================"
+                ].join("\n");
+
+                const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `Diploma_Nico_${mod.id}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            getAdaptedGrade(correct, total) {
+                const pct = total > 0 ? (correct / total) * 100 : 0;
+                if (pct >= 83) return { label: "¡Superado con Excelencia! (SB)", passed: true, badge: "bg-emerald-100 text-emerald-900 border-emerald-500", pct };
+                if (pct >= 66) return { label: "¡Muy Bien Conseguido! (NT)", passed: true, badge: "bg-blue-100 text-blue-900 border-blue-500", pct };
+                if (pct >= 50) return { label: "¡Misión Superada! (BI/SU)", passed: true, badge: "bg-amber-100 text-amber-900 border-amber-500", pct };
+                return { label: "En Entrenamiento", passed: false, badge: "bg-slate-100 text-slate-800 border-slate-400", pct };
+            }
+
+            openReport() {
+                const modal = document.getElementById("report-modal");
+                const summary = document.getElementById("report-student-summary");
+                const critBox = document.getElementById("report-criteria-box");
+                const tbody = document.getElementById("report-table-body");
+                const verdict = document.getElementById("report-final-verdict");
+
+                // Cálculo por criterios CE.9.1 y CE.9.2
+                const critStats = {};
+                Object.keys(ADAPTED_CRITERIA).forEach(k => {
+                    critStats[k] = { ...ADAPTED_CRITERIA[k], totalQ: 0, totalCorrect: 0, totalAns: 0 };
+                });
+
+                let globalQ = 0;
+                let globalCorrect = 0;
+                let globalAns = 0;
+                let passedMissions = 0;
+
+                NICO_MISSIONS.forEach(m => {
+                    const r = this.state.results[m.id];
+                    globalQ += m.questions.length;
+                    globalCorrect += r.correct;
+                    globalAns += r.answered;
+                    if (r.answered > 0 && r.correct >= 3) passedMissions++;
+
+                    m.criteriaList.forEach(c => {
+                        critStats[c].totalQ += m.questions.length;
+                        critStats[c].totalCorrect += r.correct;
+                        critStats[c].totalAns += r.answered;
+                    });
+                });
+
+                const today = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+
+                summary.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-extrabold uppercase text-slate-500">Alumno</p>
+                            <p class="text-2xl font-extrabold text-slate-900">Nico (6º Educación Primaria)</p>
+                            <p class="text-xs font-semibold text-slate-600">Adaptación Curricular Significativa (Nivel ~4º EP · DUA / TEACCH) · Fecha: ${today}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="bg-white px-4 py-2 rounded-xl border-2 border-slate-900 text-center">
+                                <p class="text-[11px] font-bold text-slate-500">Retos Acertados</p>
+                                <p class="text-lg font-extrabold text-slate-900">${globalCorrect} / ${globalQ}</p>
+                            </div>
+                            <div class="bg-white px-4 py-2 rounded-xl border-2 border-slate-900 text-center">
+                                <p class="text-[11px] font-bold text-slate-500">Diplomas de Nico</p>
+                                <p class="text-lg font-extrabold text-emerald-700">${passedMissions} / ${NICO_MISSIONS.length}</p>
+                            </div>
+                            <div class="bg-amber-100 px-4 py-2 rounded-xl border-2 border-slate-900 text-center">
+                                <p class="text-[11px] font-bold text-amber-900">Medallas Hábito</p>
+                                <p class="text-lg font-extrabold text-amber-950">🏅 ${this.state.habitMedals}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                critBox.innerHTML = Object.values(critStats).map(cs => {
+                    const g = this.getAdaptedGrade(cs.totalCorrect, cs.totalQ);
+                    return `
+                        <div class="rounded-2xl p-4 border-2 border-slate-900 ${cs.totalAns === 0 ? 'bg-slate-50' : g.passed ? 'bg-emerald-50' : 'bg-amber-50'}">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="font-extrabold text-xs bg-blue-100 text-blue-900 px-2.5 py-1 rounded-lg border border-blue-400">
+                                    ${cs.code}
+                                </span>
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${cs.totalAns === 0 ? 'bg-slate-200 text-slate-600' : g.passed ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-950'}">
+                                    ${cs.totalAns === 0 ? 'Sin iniciar' : g.passed ? '✓ SUPERA MÍNIMOS' : 'En proceso'}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-2">${cs.desc}</p>
+                            <p class="text-xs font-extrabold text-slate-900 pt-2 border-t border-slate-300">
+                                Aciertos en el criterio: ${cs.totalCorrect} de ${cs.totalQ} (${Math.round(g.pct)}%)
+                            </p>
+                        </div>
+                    `;
+                }).join("");
+
+                tbody.innerHTML = NICO_MISSIONS.map(m => {
+                    const r = this.state.results[m.id];
+                    const g = this.getAdaptedGrade(r.correct, m.questions.length);
+                    return `
+                        <tr>
+                            <td class="p-3">
+                                <p class="font-extrabold text-slate-900">${m.title}</p>
+                                <p class="text-xs text-slate-600 mt-0.5">${m.saberDesc}</p>
+                            </td>
+                            <td class="p-3 font-bold text-blue-800">${m.criterioLabel}</td>
+                            <td class="p-3 text-center font-extrabold">${r.correct} / ${m.questions.length}</td>
+                            <td class="p-3 text-center">
+                                <span class="inline-block px-2.5 py-1 rounded-lg border text-xs font-bold ${r.answered === 0 ? 'bg-slate-100 text-slate-500 border-slate-300' : g.badge}">
+                                    ${r.answered === 0 ? 'Pendiente' : g.label}
+                                </span>
+                            </td>
+                            <td class="p-3 text-center">
+                                ${r.answered === 0
+                                    ? '<span class="text-xs text-slate-400">Pendiente</span>'
+                                    : g.passed
+                                        ? '<span class="bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">✓ SUPERA</span>'
+                                        : '<span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-full">En progreso</span>'
+                                }
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+
+                const globalGrade = this.getAdaptedGrade(globalCorrect, globalQ);
+                verdict.className = `mt-6 rounded-2xl p-5 border-2 border-slate-900 ${globalGrade.passed ? 'bg-emerald-50' : 'bg-blue-50'}`;
+                verdict.innerHTML = `
+                    <h4 class="font-extrabold text-base text-slate-900">
+                        Valoración Pedagógica y Hábito de Trabajo (Orden de 30 de mayo de 2023 · Andalucía):
+                    </h4>
+                    <p class="text-sm text-slate-800 mt-1.5 leading-relaxed">
+                        ${globalGrade.passed
+                            ? `Nico ha alcanzado los objetivos mínimos adaptados (<strong>${globalGrade.label}</strong>, ${globalCorrect}/${globalQ} aciertos), superando ${passedMissions} de ${NICO_MISSIONS.length} misiones y acumulando ${this.state.habitMedals} medallas de constancia en su rutina diaria de trabajo.`
+                            : `Nico lleva ${globalAns} de ${globalQ} retos completados (${globalCorrect} aciertos) y ${this.state.habitMedals} medallas de rutina diaria. Se recomienda realizar 1 misión corta al día (6 pasos) utilizando el botón de <strong>Apoyo de Deku</strong> y la lectura en voz alta.`
+                        }
+                    </p>
+                `;
+
+                modal.classList.remove("hidden");
+            }
+
+            closeReport() {
+                document.getElementById("report-modal").classList.add("hidden");
+            }
+
+            downloadReportTxt() {
+                let globalQ = 0;
+                let globalCorrect = 0;
+                const lines = [
+                    "======================================================================",
+                    "INFORME DE SEGUIMIENTO CURRICULAR (ADAPTACIÓN DUA / TEA) - NICO",
+                    "Área: Lengua Castellana y Literatura · 6º Educación Primaria (Andalucía)",
+                    "Normativa: Orden de 30 de mayo de 2023 (Criterios CE.9.1 y CE.9.2)",
+                    "Creada por Carlos H. González Ortega (profesaurio)",
+                    "======================================================================",
+                    `Alumno: Nico`,
+                    `Fecha: ${new Date().toLocaleDateString("es-ES")}`,
+                    `Medallas de Hábito de Trabajo (Rutina de Héroe): ${this.state.habitMedals}`,
+                    "----------------------------------------------------------------------",
+                    "DESGLOSE POR MISIONES:",
+                    ""
+                ];
+
+                NICO_MISSIONS.forEach(m => {
+                    const r = this.state.results[m.id];
+                    const g = this.getAdaptedGrade(r.correct, m.questions.length);
+                    globalQ += m.questions.length;
+                    globalCorrect += r.correct;
+                    lines.push(`* ${m.title} (${m.criterioLabel})`);
+                    lines.push(`  - Aciertos: ${r.correct}/${m.questions.length} -> ${g.label} [${g.passed ? "SUPERA MÍNIMOS ADAPTADOS" : "EN PROCESO"}]`);
+                });
+
+                const globalGrade = this.getAdaptedGrade(globalCorrect, globalQ);
+                lines.push("");
+                lines.push("======================================================================");
+                lines.push(`TOTAL GLOBAL: ${globalCorrect}/${globalQ} (${Math.round(globalGrade.pct)}%) -> ${globalGrade.label}`);
+                lines.push("======================================================================");
+
+                const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `Informe_Seguimiento_Nico_6EP.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // =====================================================================
+            // RENDERIZADO DE PANTALLAS (ESTRUCTURA TEACCH PREDECIBLE)
+            // =====================================================================
+            render() {
+                const container = document.getElementById("main-container");
+                if (!container) return;
+
+                if (this.state.currentView === "dashboard") {
+                    container.innerHTML = this.renderDashboard();
+                } else if (this.state.currentView === "quiz") {
+                    container.innerHTML = this.renderQuiz();
+                } else if (this.state.currentView === "module_summary") {
+                    container.innerHTML = this.renderDiplomaOrRetry();
+                } else if (this.state.currentView === "warmup") {
+                    container.innerHTML = this.renderWarmup();
+                }
+            }
+
+            renderDashboard() {
+                let totalQ = 0;
+                let totalCorrect = 0;
+                let diplomasEarned = 0;
+
+                NICO_MISSIONS.forEach(m => {
+                    totalQ += m.questions.length;
+                    const r = this.state.results[m.id];
+                    totalCorrect += r.correct;
+                    if (r.answered > 0 && r.correct >= 3) diplomasEarned++;
+                });
+
+                const routineSteps = [
+                    { key: "step1_desk", num: "1", text: "Preparo mi mesa y me siento tranquilo." },
+                    { key: "step2_read", num: "2", text: "Leo despacio o escucho la voz." },
+                    { key: "step3_mission", num: "3", text: "Hago 1 misión corta (solo 6 pasos)." },
+                    { key: "step4_review", num: "4", text: "Miro mi diploma y celebro mi esfuerzo." }
+                ];
+
+                const routineHtml = routineSteps.map(st => {
+                    const checked = this.state.routine[st.key];
+                    return `
+                        <button onclick="app.toggleRoutineStep('${st.key}')"
+                            class="w-full text-left p-3 rounded-2xl border-2 border-slate-900 flex items-center gap-3 transition ${checked ? 'bg-emerald-100 text-emerald-950' : 'bg-white hover:bg-amber-50 text-slate-900'}">
+                            <span class="w-8 h-8 rounded-xl border-2 border-slate-900 flex items-center justify-center font-extrabold text-sm shrink-0 ${checked ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">
+                                ${checked ? "✓" : st.num}
+                            </span>
+                            <span class="font-bold text-xs sm:text-sm ${checked ? 'line-through opacity-80' : ''}">${st.text}</span>
+                        </button>
+                    `;
+                }).join("");
+
+                const missionsHtml = NICO_MISSIONS.map((m, idx) => {
+                    const r = this.state.results[m.id];
+                    const qLen = m.questions.length;
+                    const pct = Math.round((r.correct / qLen) * 100);
+                    const hasDiploma = r.answered > 0 && r.correct >= 3;
+
+                    return `
+                        <div class="bg-white rounded-3xl comic-border p-5 flex flex-col justify-between relative">
+                            ${hasDiploma ? `
+                                <span class="absolute top-3 right-3 bg-amber-400 text-slate-950 border-2 border-slate-900 rounded-full px-2.5 py-0.5 text-xs font-extrabold">
+                                    🏅 Diploma
+                                </span>
+                            ` : ""}
+
+                            <div>
+                                <!-- Etiqueta de Código de Color Gramatical -->
+                                <span class="inline-block ${m.headerBg} text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg border-2 border-slate-900 mb-3">
+                                    ${m.categoryLabel}
+                                </span>
+
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-14 h-14 shrink-0">${m.heroSvg}</div>
+                                    <div>
+                                        <h3 class="font-comic text-2xl text-slate-900 leading-tight">${m.title}</h3>
+                                        <p class="text-xs font-bold text-slate-500">${m.heroInstructor}</p>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs sm:text-sm text-slate-700 mt-3 font-medium leading-relaxed">
+                                    ${m.saberDesc}
+                                </p>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t-2 border-slate-100">
+                                <!-- Anticipación clara: 6 pasos -->
+                                <div class="flex justify-between text-xs font-extrabold mb-1">
+                                    <span>Pasos acertados: ${r.correct} de ${qLen}</span>
+                                    <span>${pct}%</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-slate-200 rounded-full border-2 border-slate-900 overflow-hidden mb-3">
+                                    <div class="h-full ${m.headerBg}" style="width: ${pct}%"></div>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-300">
+                                        Solo ${qLen} pasos
+                                    </span>
+
+                                    <div class="flex items-center gap-2">
+                                        ${hasDiploma ? `
+                                            <button onclick="app.viewDiploma(${idx})" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold px-2.5 py-2 rounded-xl text-xs border-2 border-slate-900">
+                                                🏅 Ver Diploma
+                                            </button>
+                                        ` : ""}
+                                        <button onclick="app.startMission(${idx})"
+                                            class="comic-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                                            ${r.answered === 0 ? "¡Empezar!" : "Practicar"}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="space-y-6 animate-pop">
+                        <!-- Bienvenida Directa y Visual para Nico -->
+                        <div class="bg-white rounded-3xl comic-border p-5 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-500 rounded-2xl comic-border-sm flex items-center justify-center text-white font-comic text-4xl shrink-0">
+                                    NICO
+                                </div>
+                                <div>
+                                    <h1 class="font-comic text-3xl sm:text-4xl text-slate-900 leading-none">
+                                        ¡HOLA, NICO! BIENVENIDO A TU ACADEMIA U.A.
+                                    </h1>
+                                    <p class="text-sm text-slate-700 font-semibold mt-1.5">
+                                        Cada misión tiene solo <strong>6 pasos cortos</strong>. Haz una misión cada día para conseguir tus <strong>5 Diplomas</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Resumen de Logros de Nico -->
+                            <div class="flex flex-wrap items-center gap-3 bg-slate-100 p-3.5 rounded-2xl border-2 border-slate-900 shrink-0">
+                                <div class="text-center px-3">
+                                    <p class="text-[11px] font-extrabold uppercase text-slate-500">Diplomas</p>
+                                    <p class="text-xl font-extrabold text-emerald-700">${diplomasEarned} / ${NICO_MISSIONS.length}</p>
+                                </div>
+                                <div class="h-8 w-0.5 bg-slate-300"></div>
+                                <div class="text-center px-3">
+                                    <p class="text-[11px] font-extrabold uppercase text-slate-500">Medallas Rutina</p>
+                                    <p class="text-xl font-extrabold text-amber-600">🏅 ${this.state.habitMedals}</p>
+                                </div>
+                                <div class="h-8 w-0.5 bg-slate-300"></div>
+                                <div class="text-center px-3">
+                                    <p class="text-[11px] font-extrabold uppercase text-slate-500">Total Aciertos</p>
+                                    <p class="text-xl font-extrabold text-slate-900">${totalCorrect} / ${totalQ}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- APARTADO ESPECIAL: HÁBITO DE TRABAJO ("MI RUTINA DE HÉROE") + CALENTAMIENTO RÁPIDO -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Planificador Visual TEACCH -->
+                            <div class="lg:col-span-2 bg-amber-50 rounded-3xl comic-border p-5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <span class="bg-slate-900 text-amber-400 text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase">
+                                            Planificador de Hábito de Trabajo
+                                        </span>
+                                        <h2 class="font-comic text-2xl sm:text-3xl text-slate-900 mt-1">
+                                            MI RUTINA DE HÉROE (MARCA CADA PASO)
+                                        </h2>
+                                    </div>
+                                    <button onclick="app.resetRoutineChecklist()" class="text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl border-2 border-slate-900">
+                                        ↻ Nueva sesión hoy
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    ${routineHtml}
+                                </div>
+                            </div>
+
+                            <!-- Apartado Especial: Laboratorio de Calentamiento Rápido -->
+                            <div class="bg-blue-50 rounded-3xl comic-border p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase">
+                                        Entrenamiento Rápido (1 minuto)
+                                    </span>
+                                    <h2 class="font-comic text-2xl sm:text-3xl text-slate-900 mt-1">
+                                        LABORATORIO DE PALABRAS
+                                    </h2>
+                                    <p class="text-xs sm:text-sm text-slate-700 font-medium mt-1">
+                                        Practica antes de empezar: clasifica palabras en <strong class="text-blue-700">Sustantivo</strong>, <strong class="text-emerald-700">Adjetivo</strong> o <strong class="text-red-700">Verbo</strong> con botones grandes.
+                                    </p>
+                                </div>
+
+                                <div class="mt-4">
+                                    <div class="flex gap-1.5 mb-3 text-[11px] font-extrabold">
+                                        <span class="bg-blue-600 text-white px-2 py-0.5 rounded">Azul: Nombre</span>
+                                        <span class="bg-emerald-600 text-white px-2 py-0.5 rounded">Verde: Adjetivo</span>
+                                        <span class="bg-red-600 text-white px-2 py-0.5 rounded">Rojo: Verbo</span>
+                                    </div>
+                                    <button onclick="app.openWarmup()" class="w-full comic-btn bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-3 rounded-2xl text-sm">
+                                        ⚡ Abrir Calentamiento Rápido
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LAS 5 MISIONES CURRICULARES -->
+                        <div>
+                            <h2 class="font-comic text-3xl text-slate-900 mb-3">ELIGE TU MISIÓN DE HOY (6 PASOS CADA UNA):</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${missionsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderWarmup() {
+                const idx = this.state.warmupIndex;
+                const item = WARMUP_WORDS[idx];
+                const total = WARMUP_WORDS.length;
+                const fb = this.state.warmupFeedback;
+
+                return `
+                    <div class="max-w-2xl mx-auto animate-pop">
+                        <div class="flex items-center justify-between mb-4">
+                            <button onclick="app.goHome()" class="bg-white hover:bg-slate-100 text-slate-900 font-extrabold px-4 py-2 rounded-xl comic-border-sm text-sm">
+                                ← Volver al inicio
+                            </button>
+                            <span class="bg-slate-900 text-amber-400 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">
+                                Palabra ${idx + 1} de ${total}
+                            </span>
+                        </div>
+
+                        <div class="bg-white rounded-3xl comic-border p-6 sm:p-8 text-center">
+                            <span class="bg-blue-100 text-blue-900 border border-blue-400 text-xs font-extrabold px-3 py-1 rounded-full uppercase">
+                                Laboratorio de Calentamiento · Código de Color
+                            </span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-600 mt-3">
+                                ¿Qué tipo de palabra es? Pulsa su color:
+                            </h2>
+
+                            <div class="my-6 bg-slate-100 border-3 border-slate-900 rounded-2xl py-6 px-4">
+                                <p class="font-comic text-5xl sm:text-6xl text-slate-900 tracking-wider">${item.word}</p>
+                                <button onclick="app.speak('${item.word}', true)" class="mt-3 bg-white border border-slate-400 px-3 py-1 rounded-lg text-xs font-bold text-slate-700">
+                                    🔊 Escuchar palabra
+                                </button>
+                            </div>
+
+                            <!-- 3 Botones Grandes con Código de Color -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button onclick="app.answerWarmup('sustantivo')" ${fb !== null ? "disabled" : ""}
+                                    class="comic-btn bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-4 px-3 rounded-2xl text-base">
+                                    🔵 NOMBRE<br><span class="text-xs font-normal">(Sustantivo)</span>
+                                </button>
+                                <button onclick="app.answerWarmup('adjetivo')" ${fb !== null ? "disabled" : ""}
+                                    class="comic-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-4 px-3 rounded-2xl text-base">
+                                    🟢 ADJETIVO<br><span class="text-xs font-normal">(Cómo es)</span>
+                                </button>
+                                <button onclick="app.answerWarmup('verbo')" ${fb !== null ? "disabled" : ""}
+                                    class="comic-btn bg-red-600 hover:bg-red-500 text-white font-extrabold py-4 px-3 rounded-2xl text-base">
+                                    🔴 VERBO<br><span class="text-xs font-normal">(Acción)</span>
+                                </button>
+                            </div>
+
+                            ${fb !== null ? `
+                                <div class="mt-6 p-4 rounded-2xl border-2 border-slate-900 text-left ${fb.isRight ? 'bg-emerald-50' : 'bg-amber-50'} animate-pop">
+                                    <p class="font-extrabold text-base text-slate-900">${fb.msg}</p>
+                                    <div class="mt-4 text-right">
+                                        <button onclick="app.nextWarmup()" class="comic-btn bg-slate-900 text-amber-400 font-extrabold px-5 py-2.5 rounded-xl text-sm">
+                                            ${idx + 1 < total ? "Siguiente palabra ➔" : "Terminar calentamiento ✓"}
+                                        </button>
+                                    </div>
+                                </div>
+                            ` : ""}
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderQuiz() {
+                const mod = NICO_MISSIONS[this.state.activeModuleIndex];
+                const qIdx = this.state.currentQuestionIndex;
+                const qObj = mod.questions[qIdx];
+                const totalQ = mod.questions.length;
+                const letters = ["A", "B", "C", "D"];
+
+                // Anticipación visual paso a paso (6 bloques numerados)
+                const stepBlocks = Array.from({ length: totalQ }, (_, i) => {
+                    let cls = "bg-slate-200 text-slate-500 border-slate-400";
+                    if (i < qIdx) cls = "bg-emerald-500 text-white border-slate-900";
+                    else if (i === qIdx) cls = "bg-amber-400 text-slate-950 border-slate-900 scale-110";
+                    return `<div class="w-8 h-8 rounded-lg border-2 font-extrabold text-xs flex items-center justify-center ${cls}">${i + 1}</div>`;
+                }).join("");
+
+                const optionsHtml = this.state.shuffledOptions.map((opt, idx) => {
+                    let btnStyle = "bg-white hover:bg-amber-50 text-slate-900";
+                    let badgeStyle = "bg-slate-900 text-white";
+                    let tag = "";
+
+                    if (this.state.selectedOption !== null) {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-100 border-emerald-700 text-emerald-950 ring-4 ring-emerald-300";
+                            badgeStyle = "bg-emerald-600 text-white";
+                            tag = `<span class="ml-auto font-extrabold text-emerald-800 text-sm">✓ ¡Correcto!</span>`;
+                        } else if (idx === this.state.selectedOption) {
+                            btnStyle = "bg-amber-100 border-amber-700 text-amber-950";
+                            badgeStyle = "bg-amber-600 text-white";
+                            tag = `<span class="ml-auto font-extrabold text-amber-900 text-xs">Mira la explicación abajo</span>`;
+                        } else {
+                            btnStyle = "bg-slate-100 text-slate-400 opacity-70";
+                        }
+                    }
+
+                    return `
+                        <button onclick="app.selectAnswer(${idx})" ${this.state.selectedOption !== null ? "disabled" : ""}
+                            class="w-full text-left p-4 rounded-2xl comic-border-sm flex items-center gap-3.5 ${btnStyle}">
+                            <span class="w-10 h-10 rounded-xl ${badgeStyle} font-extrabold flex items-center justify-center shrink-0 text-base">
+                                ${letters[idx]}
+                            </span>
+                            <span class="font-bold text-base sm:text-lg leading-snug">${opt.text}</span>
+                            ${tag}
+                        </button>
+                    `;
+                }).join("");
+
+                let feedbackHtml = "";
+                if (this.state.selectedOption !== null) {
+                    const isRight = this.state.shuffledOptions[this.state.selectedOption].isCorrect;
+                    feedbackHtml = `
+                        <div class="mt-6 rounded-2xl p-5 border-3 ${isRight ? 'bg-emerald-50 border-emerald-600' : 'bg-blue-50 border-blue-600'} animate-pop">
+                            <h4 class="font-extrabold text-base sm:text-lg ${isRight ? 'text-emerald-900' : 'text-blue-950'}">
+                                ${isRight ? "★ ¡MUY BIEN, NICO! HAS ACERTADO" : "💡 VAMOS A APRENDERLO JUNTOS, NICO:"}
+                            </h4>
+                            <p class="text-sm sm:text-base text-slate-900 mt-1.5 font-medium leading-relaxed">
+                                ${qObj.feedback}
+                            </p>
+                            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                                <button onclick="app.speak('${qObj.feedback.replace(/'/g, "\\'")}', true)"
+                                    class="bg-white hover:bg-slate-100 text-slate-800 font-bold px-3.5 py-2 rounded-xl text-xs border-2 border-slate-900">
+                                    🔊 Escuchar explicación
+                                </button>
+                                <button onclick="app.nextQuestion()" class="comic-btn bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold px-6 py-3 rounded-xl text-sm sm:text-base ml-auto">
+                                    ${qIdx + 1 < totalQ ? "Siguiente Paso ➔" : "Terminar Misión y Ver Diploma 🏅"}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="max-w-3xl mx-auto animate-pop">
+                        <!-- Barra Superior de Anticipación TEACCH -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-white p-3 rounded-2xl comic-border-sm">
+                            <button onclick="app.goHome()" class="bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold px-3.5 py-2 rounded-xl border border-slate-400 text-xs sm:text-sm">
+                                ← Salir
+                            </button>
+
+                            <!-- Bloques visuales de los 6 pasos -->
+                            <div class="flex items-center gap-1.5" aria-label="Progreso de pasos">
+                                ${stepBlocks}
+                            </div>
+
+                            <span class="font-extrabold text-xs sm:text-sm text-slate-900 bg-amber-300 px-3 py-1 rounded-xl border border-slate-900">
+                                Paso ${qIdx + 1} de ${totalQ}
+                            </span>
+                        </div>
+
+                        <!-- Tarjeta de Pregunta -->
+                        <div class="bg-white rounded-3xl comic-border overflow-hidden">
+                            <div class="${mod.headerBg} text-white p-4 sm:p-5 flex items-center gap-3.5 border-b-3 border-slate-900">
+                                <div class="w-12 h-12 shrink-0">${mod.heroSvg}</div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold uppercase bg-slate-950/40 px-2 py-0.5 rounded">${mod.categoryLabel}</span>
+                                    <h2 class="font-comic text-2xl sm:text-3xl text-white leading-tight mt-0.5">${mod.title}</h2>
+                                </div>
+                            </div>
+
+                            <div class="p-5 sm:p-8">
+                                <!-- Botones de Apoyo DUA -->
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                    <button onclick="app.speak('${qObj.q.replace(/'/g, "\\'")}', true)"
+                                        class="bg-blue-100 hover:bg-blue-200 text-blue-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm border-2 border-blue-400">
+                                        🔊 Escuchar pregunta
+                                    </button>
+
+                                    <button onclick="app.toggleHint()"
+                                        class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm border-2 border-amber-500">
+                                        💡 ${this.state.showHint ? "Ocultar Apoyo de Deku" : "Apoyo de Deku (Pista)"}
+                                    </button>
+                                </div>
+
+                                ${this.state.showHint ? `
+                                    <div class="mb-5 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-sm text-amber-950 font-semibold animate-pop">
+                                        <strong>💡 Apoyo de Deku:</strong> ${qObj.hint}
+                                    </div>
+                                ` : ""}
+
+                                <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug mb-6">
+                                    ${qObj.q}
+                                </h3>
+
+                                <div class="space-y-3.5">
+                                    ${optionsHtml}
+                                </div>
+
+                                ${feedbackHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderDiplomaOrRetry() {
+                const idx = this.state.activeModuleIndex;
+                const mod = NICO_MISSIONS[idx];
+                const res = this.state.results[mod.id];
+                const totalQ = mod.questions.length;
+                const grade = this.getAdaptedGrade(res.correct, totalQ);
+                const today = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+
+                if (grade.passed) {
+                    return `
+                        <div class="max-w-3xl mx-auto animate-pop">
+                            <div id="diploma-printable" class="diploma-bg rounded-3xl comic-border p-4 sm:p-6">
+                                <div class="border-4 border-double border-amber-600 rounded-2xl bg-white p-6 sm:p-10 text-center">
+                                    <div class="w-20 h-20 bg-amber-400 rounded-2xl comic-border-sm flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-4xl">🏅</span>
+                                    </div>
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-400 px-3 py-1 rounded-full">
+                                        Academia U.A. · CEIP de Andalucía · 6º EP
+                                    </span>
+                                    <h1 class="font-comic text-4xl sm:text-6xl text-slate-900 mt-3 leading-none">
+                                        DIPLOMA DE MISIÓN SUPERADA
+                                    </h1>
+
+                                    <div class="my-6 py-5 border-y-2 border-amber-300">
+                                        <p class="text-sm sm:text-base text-slate-600 font-semibold">
+                                            Se entrega este diploma de héroe a:
+                                        </p>
+                                        <p class="font-comic text-5xl sm:text-6xl text-blue-700 my-2 tracking-wider">
+                                            NICO
+                                        </p>
+                                        <p class="text-sm sm:text-base text-slate-800 font-medium mt-3 max-w-lg mx-auto">
+                                            Por completar con éxito los 6 pasos de la <strong>${mod.title}</strong> (${mod.heroInstructor}).
+                                        </p>
+
+                                        <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto">
+                                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-300">
+                                                <p class="text-[11px] font-bold uppercase text-slate-500">Aciertos</p>
+                                                <p class="text-xl font-extrabold text-slate-900">${res.correct} de ${totalQ}</p>
+                                            </div>
+                                            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-400">
+                                                <p class="text-[11px] font-bold uppercase text-emerald-700">Resultado</p>
+                                                <p class="text-xs font-extrabold text-emerald-900 mt-1">${grade.label}</p>
+                                            </div>
+                                            <div class="bg-blue-50 p-3 rounded-xl border border-blue-400">
+                                                <p class="text-[11px] font-bold uppercase text-blue-700">Criterio</p>
+                                                <p class="text-sm font-extrabold text-blue-900 mt-1">${mod.criterioLabel}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+                                        <div class="text-center sm:text-left">
+                                            <p class="font-bold text-slate-800">Fecha: ${today}</p>
+                                            <p>Creada por Carlos H. González Ortega (profesaurio)</p>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-12 h-12">${mod.heroSvg}</div>
+                                            <span class="font-comic text-xl text-red-600">¡PLUS ULTRA, NICO!</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="no-print mt-6 flex flex-wrap justify-center gap-3">
+                                <button onclick="app.printSection('printing-diploma')" class="comic-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-3 rounded-xl text-sm">
+                                    🖨️ Imprimir Diploma
+                                </button>
+                                <button onclick="app.downloadDiplomaTxt(${idx})" class="comic-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-5 py-3 rounded-xl text-sm">
+                                    📥 Descargar Diploma
+                                </button>
+                                <button onclick="app.goHome()" class="comic-btn bg-white hover:bg-slate-100 text-slate-900 font-extrabold px-5 py-3 rounded-xl text-sm">
+                                    Volver a Misiones ➔
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="max-w-xl mx-auto animate-pop">
+                        <div class="bg-white rounded-3xl comic-border p-6 sm:p-8 text-center">
+                            <div class="w-20 h-20 mx-auto mb-3">${mod.heroSvg}</div>
+                            <h2 class="font-comic text-4xl text-slate-900">¡BUEN INTENTO, NICO!</h2>
+                            <p class="text-base font-bold text-slate-700 mt-2">
+                                Has acertado <strong>${res.correct} de ${totalQ}</strong> pasos en la ${mod.title}.
+                            </p>
+                            <p class="text-sm text-slate-600 mt-2 mb-6">
+                                Necesitas al menos <strong>3 aciertos</strong> para desbloquear tu Diploma. ¡Pulsa el botón para intentarlo de nuevo con calma!
+                            </p>
+                            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                                <button onclick="app.startMission(${idx})" class="comic-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-sm">
+                                    ↻ Repetir Misión
+                                </button>
+                                <button onclick="app.goHome()" class="comic-btn bg-white hover:bg-slate-100 text-slate-900 font-extrabold px-5 py-3 rounded-xl text-sm">
+                                    Volver al inicio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        let app;
+        window.onload = function() {
+            app = new NicoAcademyApp();
+        };
+    </script>
+</body>
+</html>
